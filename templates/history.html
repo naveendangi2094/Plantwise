@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}History • PlantWise{% endblock %}
+{% block content %}
+<section class="max-w-6xl mx-auto px-4 py-10">
+  <h2 class="text-2xl font-bold mb-4">🗂️ History</h2>
+  {% if not records %}
+    <p class="text-gray-600">No records yet.</p>
+  {% else %}
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for r in records %}
+      <a href="{{ url_for('detail', rec_id=r.id) }}" class="block bg-white rounded-2xl shadow hover:shadow-lg transition p-4">
+        <div class="flex items-center justify-between text-sm text-gray-500">
+          <span class="uppercase tracking-wide">{{ r.kind }}</span>
+          <span>{{ r.created_at|datetime }}</span>
+        </div>
+        {% if r.image_data_url %}
+          <img src="{{ r.image_data_url }}" class="mt-2 rounded-xl w-full h-40 object-cover bg-gray-100" />
+        {% endif %}
+        {% if r.input_text %}
+          <p class="mt-2 text-sm text-gray-700 line-clamp-2">{{ r.input_text }}</p>
+        {% endif %}
+      </a>
+      {% endfor %}
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

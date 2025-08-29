@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Detail • PlantWise {% endblock %}
+{% block content %}
+<section class="max-w-4xl mx-auto px-4 py-10">
+  <a href="{{ url_for('history') }}" class="text-sm text-emerald-700">&larr; Back to History</a>
+  <div class="bg-white rounded-2xl shadow p-6 mt-3">
+    <div class="flex items-center justify-between text-sm text-gray-500">
+      <span class="uppercase tracking-wide">{{ record.kind }}</span>
+      <span>{{ record.created_at|datetime }}</span>
+    </div>
+    {% if record.image_data_url %}
+      <img src="{{ record.image_data_url }}" class="mt-3 rounded-xl w-full max-h-[420px] object-contain bg-gray-100" />
+    {% endif %}
+    {% if record.input_text %}
+      <p class="mt-3 text-gray-800 whitespace-pre-wrap">{{ record.input_text }}</p>
+    {% endif %}
+    <pre class="mt-4 bg-gray-50 p-4 rounded-xl text-sm overflow-auto">{{ record.result | tojson(indent=2) }}</pre>
+  </div>
+</section>
+{% endblock %}

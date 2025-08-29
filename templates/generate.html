@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}
+  Generate • PlantWise
+{% endblock %}
+
+{% block content %}
+<section class="max-w-4xl mx-auto px-4 py-10">
+  <!-- Title -->
+  <div class="glass rounded-3xl p-6 shadow mb-6">
+    <h2 class="text-2xl font-bold text-white">✍️ Plant Content Generator</h2>
+  </div>
+
+  <!-- Input Form -->
+  <form method="post" class="glass rounded-3xl shadow p-6 space-y-4 mb-8">
+    <label class="block text-sm font-medium text-white">Prompt</label>
+    <textarea 
+      name="prompt" 
+      rows="4" 
+      class="w-full border rounded-xl p-3 focus:ring-2 focus:ring-emerald-500 outline-none" 
+      placeholder="e.g., Write about care tips for Monstera in Indian climate"
+    >{{ prompt or "" }}</textarea>
+
+    <!-- Centered button -->
+    <div class="flex justify-center">
+      <button class="px-5 py-2 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition">
+        Generate
+      </button>
+    </div>
+  </form>
+
+  <!-- Generated Result -->
+  {% if result %}
+  <div class="glass rounded-3xl p-6 shadow space-y-4">
+    <h3 class="text-xl font-semibold text-white">{{ result.title }}</h3>
+
+    <!-- Generated content with Tailwind prose -->
+    <div class="generated-content mt-2 prose prose-invert">
+      {{ result.summary|safe }}
+    </div>
+
+    {% if result.care_tips %}
+    <div class="mt-4">
+      <h4 class="font-semibold text-white">Care Tips</h4>
+      <p class="whitespace-pre-wrap text-sm text-white">{{ result.care_tips }}</p>
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

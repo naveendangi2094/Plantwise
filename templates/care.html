@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}Care Guide • PlantCare Pro{% endblock %}
+
+{% block content %}
+<section class="max-w-4xl mx-auto px-4 py-10">
+  <!-- Title -->
+  <div class="glass rounded-3xl p-6 shadow mb-6">
+    <h2 class="text-2xl font-bold text-white">💧 Plant Care Guide</h2>
+  </div>
+
+  <!-- Input Form -->
+  <form method="post" class="glass rounded-3xl shadow p-6 space-y-4 mb-8">
+    <label class="block text-sm font-medium text-white">Plant name</label>
+    <input
+      type="text"
+      name="plant_name"
+      required
+      class="w-full border rounded-xl p-3 focus:ring-2 focus:ring-emerald-500 outline-none"
+      placeholder="e.g., Money Plant, Ficus, Areca Palm"
+      value="{{ plant_name or '' }}"
+    />
+    <div class="flex justify-center">
+      <button class="px-5 py-2 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition">
+        Get Guide
+      </button>
+    </div>
+  </form>
+
+  <!-- Tips Section -->
+  {% if tips %}
+    <div class="glass rounded-3xl p-6 shadow space-y-6">
+      <h2 class="text-xl font-semibold mb-4 text-white">🌿 Care Tips for {{ tips.plant }}</h2>
+
+      {% if tips.watering %}
+        <div>
+          <h3 class="font-bold text-white">💧 Watering</h3>
+          <p class="text-gray"><strong>Frequency:</strong> {{ tips.watering.frequency }}</p>
+          <p class="text-gray"><strong>Amount:</strong> {{ tips.watering.amount }}</p>
+          {% if tips.watering.tips %}
+            <ul class="list-disc pl-6 text-white">
+              {% for t in tips.watering.tips %}
+                <li>{{ t }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      {% if tips.sunlight %}
+        <div>
+          <h3 class="font-bold text-white">🌞 Sunlight</h3>
+          <p class="text-gray"><strong>Requirement:</strong> {{ tips.sunlight.requirement }}</p>
+          <p class="text-gray"><strong>Hours:</strong> {{ tips.sunlight.hours }}</p>
+          {% if tips.sunlight.tips %}
+            <ul class="list-disc pl-6 text-white">
+              {% for t in tips.sunlight.tips %}
+                <li>{{ t }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      {% if tips.soil %}
+        <div>
+          <h3 class="font-bold text-white">🌱 Soil</h3>
+          <p class="text-gray"><strong>Type:</strong> {{ tips.soil.type }}</p>
+          <p class="text-gray"><strong>pH:</strong> {{ tips.soil.pH }}</p>
+          {% if tips.soil.tips %}
+            <ul class="list-disc pl-6 text-white">
+              {% for t in tips.soil.tips %}
+                <li>{{ t }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      {% if tips.fertilizer %}
+        <div>
+          <h3 class="font-bold text-white">🍽 Fertilizer</h3>
+          <p class="text-gray"><strong>Type:</strong> {{ tips.fertilizer.type }}</p>
+          <p class="text-gray"><strong>Frequency:</strong> {{ tips.fertilizer.frequency }}</p>
+          {% if tips.fertilizer.tips %}
+            <ul class="list-disc pl-6 text-white">
+              {% for t in tips.fertilizer.tips %}
+                <li>{{ t }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      {% if tips.pruning %}
+        <div>
+          <h3 class="font-bold text-white">✂️ Pruning</h3>
+          <p class="text-gray"><strong>Timing:</strong> {{ tips.pruning.timing }}</p>
+          <p class="text-gray"><strong>Technique:</strong> {{ tips.pruning.technique }}</p>
+          {% if tips.pruning.tips %}
+            <ul class="list-disc pl-6 text-white">
+              {% for t in tips.pruning.tips %}
+                <li>{{ t }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      {% if tips.pests %}
+        <div>
+          <h3 class="font-bold text-white">🐛 Pests</h3>
+          {% if tips.pests.common_pests %}
+            <p class="text-gray">
+              <strong>Common Pests:</strong> {{ tips.pests.common_pests | join(", ") }}
+            </p>
+          {% endif %}
+          {% if tips.pests.management %}
+            <h4 class="mt-2 font-semibold text-gray">Management</h4>
+            <ul class="list-disc pl-6 text-gray">
+              {% for m in tips.pests.management.methods %}
+                <li>{{ m }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

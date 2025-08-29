@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Home • PlantWise{% endblock %}
+{% block content %}
+<section class="hero relative">
+  <div class="absolute inset-0 bg-gradient-to-b from-emerald-900/40 to-emerald-950/70"></div>
+  <div class="relative max-w-5xl mx-auto px-4 py-28 text-center text-white">
+    <h1 class="text-4xl md:text-6xl font-extrabold drop-shadow">Your AI Plant Care Companion</h1>
+    <p class="mt-4 text-lg md:text-xl text-emerald-100 max-w-3xl mx-auto">
+      Identify diseases, get personalized care guides, and generate plant content <br> all in one elegant website.
+    </p>
+    <div class="mt-8 flex items-center justify-center gap-4">
+      <a href="{{ url_for('detect') }}" class="px-6 py-3 rounded-2xl bg-white text-emerald-800 font-semibold shadow hover:shadow-lg">Try Disease Detection</a>
+      <a href="{{ url_for('care') }}" class="px-6 py-3 rounded-2xl bg-emerald-500/90 text-white font-semibold shadow hover:shadow-lg">Get Care Guide</a>
+    </div>
+  </div>
+</section>
+
+<section class="max-w-6xl mx-auto px-4 -mt-10 md:-mt-14 mb-12">
+  <div class="grid md:grid-cols-3 gap-6">
+    <div class="glass rounded-3xl p-6 shadow">
+      <h3 class="text-lg font-semibold">🔍 Disease Detection</h3>
+      <p class="text-sm mt-2 text-white-800">Upload a leaf photo and get instant analysis with likely disease and remedies.</p>
+    </div>
+    <div class="glass rounded-3xl p-6 shadow">
+      <h3 class="text-lg font-semibold">💧 Care Guides</h3>
+      <p class="text-sm mt-2 text-white-800">Watering, sunlight, soil, fertilizer, pests — tailored to your plant.</p>
+    </div>
+    <div class="glass rounded-3xl p-6 shadow">
+      <h3 class="text-lg font-semibold">✍️ Content Generator</h3>
+      <p class="text-sm mt-2 text-white-800">Create short article or description about any plant in seconds.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

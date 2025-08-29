@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Disease Detection • PlantWise{% endblock %}
+{% block content %}
+<section class="max-w-4xl mx-auto px-4 py-10">
+  <div class="glass rounded-3xl p-8 shadow-lg">
+    <h2 class="text-2xl font-bold mb-6 text-white">🔍 Plant Disease Detection</h2>
+    
+    <!-- Glass effect form -->
+    <form method="post" enctype="multipart/form-data" class="glass rounded-2xl p-6 space-y-4 shadow">
+      <label class="block text-sm font-medium text-white">Upload leaf/plant photo (PNG/JPG)</label>
+      <input type="file" name="image" accept="image/*" required class="w-full border rounded-xl p-2 bg-white/80" />
+      <div class="flex justify-center">
+        <button class="px-6 py-2 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700">
+          Analyze Image
+        </button>
+      </div>
+    </form>
+
+    {% if preview_url %}
+      <div class="mt-6">
+        <img src="{{ preview_url }}" alt="preview" class="rounded-2xl shadow w-full max-h-[420px] object-contain bg-gray-50" />
+      </div>
+    {% endif %}
+
+    {% if result %}
+    <div class="mt-6 glass rounded-2xl p-6 shadow space-y-6">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xl font-semibold text-white">🧪 Analysis Result</h3>
+        <span class="text-sm px-3 py-1 rounded-full 
+          {{ 'bg-red-100 text-red-700' if result.status != 'Healthy' else 'bg-emerald-100 text-emerald-700' }}">
+          {{ result.status }}
+        </span>
+      </div>
+
+      {% if result.error %}
+        <div class="p-3 rounded-lg bg-red-50 text-red-700 text-sm border border-red-200">
+          ⚠️ Error: {{ result.error }}
+        </div>
+      {% else %}
+        <div class="grid md:grid-cols-2 gap-6 text-white">
+          <div class="space-y-2">
+            <p><strong>🩺 Likely Disease:</strong> {{ result.likely_disease or '-' }}</p>
+            <p><strong>📊 Confidence:</strong> {{ '%.2f'|format(result.confidence|default(0)|float) }}</p>
+          </div>
+          <div>
+            <p><strong>🔎 Symptoms:</strong></p>
+            <ul class="list-disc list-inside text-sm space-y-1">
+              {% if result.symptoms is iterable and result.symptoms %}
+                {% for item in result.symptoms %}
+                  <li>{{ item }}</li>
+                {% endfor %}
+              {% else %}
+                <li>-</li>
+              {% endif %}
+            </ul>
+          </div>
+        </div>
+
+        <div class="text-white space-y-4">
+          <div>
+            <h4 class="font-semibold">⚡ Causes</h4>
+            <ul class="list-disc list-inside text-sm space-y-1">
+              {% if result.causes is iterable and result.causes %}
+                {% for item in result.causes %}
+                  <li>{{ item }}</li>
+                {% endfor %}
+              {% else %}
+                <li>-</li>
+              {% endif %}
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="font-semibold">🌱 Remedies</h4>
+            <ul class="list-disc list-inside text-sm space-y-1">
+              {% if result.remedies is iterable and result.remedies %}
+                {% for item in result.remedies %}
+                  <li>{{ item }}</li>
+                {% endfor %}
+              {% else %}
+                <li>-</li>
+              {% endif %}
+            </ul>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
